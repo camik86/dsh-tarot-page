@@ -1,6 +1,6 @@
 {
   "name": "dsh-tarot-page",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "module",
   "description": "Tarot page for DeepSeek Harness: 78 public-domain Rider-Waite-Smith cards, four spreads, shuffle/deal animation, reading history, and an in-page AI reading streamed from the user's configured model.",
   "license": "MIT",
@@ -39,6 +39,7 @@
   ],
   "scripts": {
     "build": "node build.mjs",
+    "test": "node scripts/smoke.mjs",
     "fetch-cards": "python scripts/fetch-cards.py",
     "pack": "npm pack"
   },

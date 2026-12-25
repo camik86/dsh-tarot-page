@@ -24,7 +24,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "assets", "cards")
-USER_AGENT = "dsh-tarot-page/1.0 (https://github.com/zhngz/dsh-tarot-page)"
+USER_AGENT = "dsh-tarot-page/1.1 (https://github.com/camik86/dsh-tarot-page)"
 WIDTH = 340
 QUALITY = 80
 

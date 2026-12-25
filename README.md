@@ -10,6 +10,8 @@
 
 - **78 张公版 RWS 牌面**（本地 WebP，离线可用），中英牌名、元素、大牌星象、关键词、正位/逆位牌义
 - **四种牌阵**：单张 / 三张（过去·现在·未来）/ 关系 / 凯尔特十字（10 张）
+- **牌阵说明**：每个牌阵都说明适合什么问题（标签页悬停提示 + 页内提示行，中英双语）
+- **自适应布局**：宽屏时牌阵与解读并排，窄屏自动堆叠；普通牌阵居中自适应，凯尔特十字不再溢出牌阵栏
 - 洗牌动画、逐张翻牌、正/逆位开关、点牌看详情
 - **页面内 AI 解读**：用你 DSH profile 里已配置的模型（`ctx.llm`）流式生成；可停止、可换模型、可**继续追问**（追问不会进入 DSH 会话）
 - 历史记录（浏览器 `localStorage`，最多 40 条）：牌阵、问题、牌面、解读与追问，可载入/删除
@@ -39,7 +41,7 @@ dsh plugin --profile web add dsh-tarot-page
 ## 使用
 
 1. 侧栏点「塔罗」
-2. 选牌阵 → 写问题（可选）→ 「洗牌抽牌」
+2. 选牌阵（下方会说明它适合什么问题）→ 写问题（可选）→ 「洗牌抽牌」
 3. 点任意牌看牌义；右侧点「AI 解读」→ 流式输出；下面输入框可继续追问
 4. 历史/设置（正逆位、中英文、模型）在右上角
 
@@ -58,6 +60,7 @@ Rider-Waite-Smith 塔罗（1909，Pamela Colman Smith 绘）已进入公有领�
 
 ```bash
 npm run build        # 用 data/cards.json 重新生成 client.js（内联 78 张牌数据）
+npm test             # 冒烟测试：宿主路由、客户端注册与 bundle id 一致性
 npm run fetch-cards  # 从 Wikimedia Commons 重新下载并压缩牌面（需要 Python 3 + Pillow）
 npm pack             # 打 tgz，供 plugin_manager install_bundle / npm publish 使用
 ```
@@ -85,6 +88,7 @@ MIT（代码），牌面为公版（见 ASSETS.md）。
 A community plugin that adds a full **Tarot page** to the DeepSeek Harness Web GUI: 78 public-domain Rider-Waite-Smith cards, four spreads (single / three-card / relationship / Celtic cross), shuffle-and-deal animation, reading history, and an **in-page** AI reading streamed from the model configured in your DSH profile.
 
 - Registers **no** model-facing tools, skills, slash commands or system prompts — tarot never appears in DSH chat.
+- Every spread explains what kind of question it suits (tab tooltip + in-page hint, Chinese/English), and the layout adapts from wide windows to narrow ones.
 - Install: `plugin_manager install_bundle dsh-tarot-page` (DSH `>= 0.2.2-rc.1`, Node `>= 22`).
 - AI uses `ctx.llm` with your own credentials; the plugin ships no keys and no telemetry. Card art is public domain; code is MIT.
 

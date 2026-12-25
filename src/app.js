@@ -1,5 +1,5 @@
 /*
- * Client half of @local/dsh-tarot.
+ * Client half of dsh-tarot-page.
  *
  * One page in the main column, addressed by the sidebar "tarot" icon. The page
  * owns the deck, spreads, animation, history and the in-page AI reading area.
@@ -112,14 +112,28 @@ const EN = {
 }
 
 const SPREADS = [
-  { id: 'single', zh: '单张', en: 'Single', positions: ['指引'] },
-  { id: 'three', zh: '三张', en: 'Three', positions: ['过去', '现在', '未来'] },
-  { id: 'relation', zh: '关系', en: 'Relationship', positions: ['我', '对方', '关系'] },
+  {
+    id: 'single', zh: '单张', en: 'Single', positions: ['指引'],
+    zhHint: '单张快答：适合一个明确、单一的问题，或每日指引。',
+    enHint: 'Quick answer: best for one clear question, or a daily guidance card.',
+  },
+  {
+    id: 'three', zh: '三张', en: 'Three', positions: ['过去', '现在', '未来'],
+    zhHint: '三张看趋势：过去 / 现在 / 未来，也可以读成情境 / 行动 / 结果。',
+    enHint: 'Trend reading: past / present / future, or situation / action / outcome.',
+  },
+  {
+    id: 'relation', zh: '关系', en: 'Relationship', positions: ['我', '对方', '关系'],
+    zhHint: '关系牌阵：看双方与关系本身，适合感情、人际与合作。',
+    enHint: 'Relationship spread: both sides and the bond itself — romance, friendship, partnership.',
+  },
   {
     id: 'celtic',
     zh: '凯尔特十字',
     en: 'Celtic cross',
     positions: ['现状', '挑战', '根源', '过去', '目标', '近期', '自我', '环境', '希望与恐惧', '结果'],
+    zhHint: '凯尔特十字：十张牌做全局扫描，适合复杂问题、多因素权衡与完整脉络。',
+    enHint: 'Celtic cross: a ten-card panorama for complex, multi-factor questions.',
   },
 ]
 
@@ -276,11 +290,12 @@ const CSS = `
     #14121c;
   font-size:14px;
 }
-.dsh-tarot-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.dsh-tarot-top{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;max-width:1520px;margin:0 auto 14px}
 .dsh-tarot-brand{display:flex;flex-direction:column;gap:2px;margin-right:8px}
 .dsh-tarot-brand b{font-size:18px;letter-spacing:.16em}
 .dsh-tarot-brand span{font-size:12px;color:var(--tr-dim)}
 .dsh-tarot-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.dsh-tarot-spread-hint{font-size:12px;line-height:1.5;color:var(--tr-dim);margin:-2px 0 10px}
 .dsh-tarot-tab{
   border:1px solid var(--tr-line);
   background:transparent;color:inherit;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px
@@ -295,16 +310,27 @@ const CSS = `
 .dsh-tarot-btn.primary{background:linear-gradient(135deg,#7a5cff,#b48cff);border-color:transparent;color:#fff;font-weight:600}
 .dsh-tarot-btn.gold{background:linear-gradient(135deg,#8a6d1f,#d7b24a);border-color:transparent;color:#1a1420;font-weight:600}
 .dsh-tarot-btn:disabled{opacity:.45;cursor:default}
-.dsh-tarot-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,420px);gap:18px;align-items:start}
-@media (max-width:1180px){.dsh-tarot-body{grid-template-columns:1fr}}
+.dsh-tarot-body{display:grid;align-items:start;gap:18px;max-width:1520px;margin:0 auto;
+  grid-template-columns:minmax(0,1fr) clamp(320px,30vw,460px);
+  grid-template-areas:"hint hint" "board side"}
+.dsh-tarot-spread-hint{grid-area:hint}
+.dsh-tarot-board{grid-area:board;min-width:0}
+.dsh-tarot-side{grid-area:side;min-width:0}
+@media (max-width:1240px){
+  .dsh-tarot-body:has(.dsh-tarot-grid.celtic){grid-template-columns:minmax(0,1fr);grid-template-areas:"hint" "board" "side"}
+  .dsh-tarot-body:has(.dsh-tarot-grid.celtic) .dsh-tarot-side{position:static;top:auto}
+}@media (max-width:980px){
+  .dsh-tarot-body{grid-template-columns:minmax(0,1fr);grid-template-areas:"hint" "board" "side"}
+  .dsh-tarot-side{position:static;top:auto}
+}
 .dsh-tarot-board{
   border:1px solid var(--tr-line);
   background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));
-  border-radius:18px;padding:18px;min-height:420px;
+  border-radius:18px;padding:18px;min-height:0;
 }
-.dsh-tarot-board-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px;color:var(--tr-dim);font-size:12px}
-.dsh-tarot-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
-.dsh-tarot-grid.celtic{grid-template-columns:repeat(5,minmax(96px,1fr))}
+.dsh-tarot-board-head{display:flex;align-items:baseline;gap:6px 10px;margin-bottom:14px;color:var(--tr-dim);font-size:12px;flex-wrap:wrap}
+.dsh-tarot-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(96px,150px));justify-content:center}
+.dsh-tarot-grid.celtic{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;justify-content:stretch;max-width:900px;margin:0 auto}
 .dsh-tarot-slot{display:flex;flex-direction:column;gap:6px;align-items:center}
 .dsh-tarot-pos{font-size:11px;color:var(--tr-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .dsh-tarot-card{
@@ -341,7 +367,8 @@ const CSS = `
   to{opacity:1;transform:rotateY(0) translateY(0)}
 }
 .dsh-tarot-hint{color:var(--tr-dim);font-size:12px;line-height:1.7}
-.dsh-tarot-side{display:flex;flex-direction:column;gap:14px;position:sticky;top:calc(var(--dsh-frame-top-clearance,48px) + 8px)}
+@media (min-width:981px){.dsh-tarot-side{position:sticky;top:calc(var(--dsh-frame-top-clearance,48px) + 8px)}}
+.dsh-tarot-side{display:flex;flex-direction:column;gap:14px}
 .dsh-tarot-panel{
   border:1px solid var(--tr-line);
   background:rgba(255,255,255,.028);border-radius:16px;padding:14px
@@ -399,6 +426,16 @@ const CSS = `
 .dsh-tarot-switch{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:13px}
 .dsh-tarot-switch input{width:16px;height:16px;accent-color:#b48cff}
 .dsh-tarot-foot{margin-top:14px;font-size:11px;color:var(--tr-dim);line-height:1.7}
+@media (max-width:820px){
+  .dsh-tarot-root{padding:calc(var(--dsh-frame-top-clearance,48px) + 8px) 14px 18px}
+  .dsh-tarot-brand span{display:none}
+  .dsh-tarot-actions{margin-left:0;width:100%}
+  .dsh-tarot-tab,.dsh-tarot-btn{padding:5px 10px;font-size:12px}
+  .dsh-tarot-board{padding:12px}
+  .dsh-tarot-grid{gap:10px}
+  .dsh-tarot-grid.celtic{gap:6px}
+  .dsh-tarot-pos{font-size:10px}
+}
 `
 
 function injectStyles() {
@@ -719,6 +756,7 @@ function TarotPage(props) {
       h('div', { className: 'dsh-tarot-tabs' }, SPREADS.map((entry) => h('button', {
         key: entry.id,
         type: 'button',
+        title: lang === 'en' ? entry.enHint : entry.zhHint,
         className: `dsh-tarot-tab${entry.id === spreadId ? ' on' : ''}`,
         onClick: () => setSpreadId(entry.id),
       }, lang === 'en' ? entry.en : entry.zh))),
@@ -730,6 +768,7 @@ function TarotPage(props) {
       ),
     ),
     h('div', { className: 'dsh-tarot-body' },
+      h('div', { className: 'dsh-tarot-spread-hint' }, lang === 'en' ? spread.enHint : spread.zhHint),
       h('section', { className: `dsh-tarot-board${phase === 'shuffling' ? ' dsh-tarot-shuffle' : ''}${phase === 'dealt' ? ' dsh-tarot-deal' : ''}` },
         h('div', { className: 'dsh-tarot-board-head' },
           h('span', null, `${lang === 'en' ? spread.en : spread.zh} · ${cards.length}/${spread.positions.length} ${label('cardsCount')}`),

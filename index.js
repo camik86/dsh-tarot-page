@@ -1,14 +1,14 @@
 /**
- * Host half of @local/dsh-tarot.
+ * Host half of dsh-tarot-page.
  *
  * Deliberately narrow: this plugin adds ONE tarot page to the Web GUI and the
  * model-facing surface stays untouched. It registers no tool, no skill, no
  * slash command and no system-prompt section — only three same-origin HTTP
  * routes used by its own page:
  *
- *   GET  /plugins/dsh-tarot/api/models     provider/model catalog + default
- *   POST /plugins/dsh-tarot/api/interpret  streamed tarot reading (SSE)
- *   POST /plugins/dsh-tarot/api/chat       streamed follow-up inside the page
+ *   GET  /plugins/dsh-tarot-page/api/models     provider/model catalog + default
+ *   POST /plugins/dsh-tarot-page/api/interpret  streamed tarot reading (SSE)
+ *   POST /plugins/dsh-tarot-page/api/chat       streamed follow-up inside the page
  *
  * The model call goes through the profile's own `ctx.llm` adapter registry, so
  * it uses whatever provider/model the user configured in DSH.
